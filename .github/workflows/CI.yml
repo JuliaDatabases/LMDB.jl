@@ -25,7 +25,15 @@ jobs:
           - windows-latest
         arch:
           - x64
+        exclude:
+          # Julia before 1.10.9 ships a libopenlibm that asks for an executable
+          # stack, which glibc 2.41+ (Ubuntu 26.04) refuses to load.
+          - version: 'min'
+            os: ubuntu-latest
         include:
+          - os: ubuntu-24.04
+            arch: x64
+            version: 'min'
           - os: macOS-latest
             arch: aarch64
             version: 1
